@@ -20,14 +20,14 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@biomejs/biome": "2.4.13",
+    "@biomejs/biome": "2.5.7",
     "@types/bun": "latest",
-    "@types/leaflet": "^1.9.21",
+    "@types/leaflet": "^1.9.22",
     "@types/node": "latest"
   },
   "dependencies": {
     "@geolonia/normalize-japanese-addresses": "^3.1.3",
-    "csv-parse": "^6.2.1",
+    "csv-parse": "^7.0.2",
     "fs-extra": "latest"
   }
 }

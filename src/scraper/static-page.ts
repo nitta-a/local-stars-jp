@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { ALL_PREFS } from "./constants";
 
 const DOCS_DIR = join(import.meta.dir, "../../docs");
@@ -107,6 +107,7 @@ export function writeSitemap(summaries: PrefecturePageSummary[]): void {
     ),
   ].join("\n");
 
+  mkdirSync(dirname(SITEMAP_OUTPUT_PATH), { recursive: true });
   writeFileSync(
     SITEMAP_OUTPUT_PATH,
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

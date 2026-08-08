@@ -67,7 +67,7 @@ export function buildRegionalData(records: Record<string, string>[]): Map<string
     if (!row[HYOSHO_COL.CERT_NAME]) continue;
 
     const id = row[HYOSHO_COL.CORP_NUM];
-    const prefMap = regionalData.get(matchedCode)!;
+    const prefMap = regionalData.get(matchedCode) ?? new Map<string, Enterprise>();
     const target = row[HYOSHO_COL.TARGET] || "";
     const division = row[HYOSHO_COL.DIVISION] || "";
     const issuer = row[HYOSHO_COL.ISSUER] || "";
