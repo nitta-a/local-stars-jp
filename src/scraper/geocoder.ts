@@ -2,14 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normalize } from "@geolonia/normalize-japanese-addresses";
 import type { Enterprise, GbizApiResponse } from "../types/gbiz";
-import { OUTPUT_DIR } from "./constants";
+import { getOutputDir } from "./constants";
 
 export type AddrCache = Map<string, { lat: number; lng: number }>;
 
 export function loadGeoCache(regionalData: Map<string, Map<string, Enterprise>>): AddrCache {
   const addrCache: AddrCache = new Map();
   for (const [code] of regionalData.entries()) {
-    const outPath = join(OUTPUT_DIR, `${code}.json`);
+    const outPath = join(getOutputDir(), `${code}.json`);
     if (!existsSync(outPath)) continue;
     try {
       const existing = JSON.parse(readFileSync(outPath, "utf-8")) as GbizApiResponse;

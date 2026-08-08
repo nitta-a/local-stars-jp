@@ -2,7 +2,10 @@ import { join } from "node:path";
 
 export const HYOSHO_CSV_PATH = join(import.meta.dir, "../../data/Hyoshojoho_UTF-8.csv");
 export const SHOKUBA_CSV_PATH = join(import.meta.dir, "../../data/Shokubajoho_UTF-8.csv");
-export const OUTPUT_DIR = join(import.meta.dir, "../../docs/data");
+
+export function getOutputDir(): string {
+  return process.env.OUTPUT_DIR ?? join(import.meta.dir, "../../docs/data");
+}
 
 // CSVのヘッダー名
 export const HYOSHO_COL = {

@@ -6,7 +6,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": false,
+      "preset": "recommended",
       "style": {
         "useBlockStatements": "off",
         "useNamingConvention": "off",
@@ -42,7 +42,7 @@
         "organizeImports": {
           "level": "on",
           "options": {
-            "groups": ["vscode", "BLANK", ":NODE:", "BLANK", ":THIRD_PARTY:", "BLANK", ":PROJECT:"]
+            "groups": ["vscode", "BLANK", ":NODE:", "BLANK"]
           }
         }
       }

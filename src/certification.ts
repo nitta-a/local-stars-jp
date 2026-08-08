@@ -79,5 +79,5 @@ export function classifyCertificationGenre(source: CertificationSource): Certifi
 }
 
 export function normalizeCertificationGenreLabel(genre: string | undefined): string {
-  return genre && genre.trim() ? genre : OTHER_GENRE;
+  return genre?.trim() ? genre : OTHER_GENRE;
 }

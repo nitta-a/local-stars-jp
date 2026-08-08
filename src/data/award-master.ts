@@ -5,7 +5,7 @@ import type { AwardMaster, AwardMasterFile } from "../types/award-master";
 const AWARD_MASTER_PATH = join(import.meta.dir, "./award-master.json");
 const YEAR_PATTERN = /(?:令和|平成|昭和)[0-9０-９元]+年度?|[0-9０-９]{4}年度?|[0-9０-９]{4}年/g;
 const ROUND_PATTERN = /第[0-9０-９]+回/g;
-const SYMBOL_PATTERN = /[「」『』【】［］\[\]（）()]/g;
+const SYMBOL_PATTERN = /[「」『』【】［］[\]（）()]/g;
 const SEPARATOR_PATTERN = /[\s\-_‐‑‒–—―ー・･]/g;
 
 let cachedAwardMaster: AwardMaster[] | null = null;

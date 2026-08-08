@@ -221,7 +221,7 @@ class LocalStarsApp {
     const state = this.pendingUrlState;
     this.setViewMode(state?.viewMode ?? "card", false);
 
-    if (!state || !state.prefCode || !(state.prefCode in PREF_MAP)) {
+    if (!state?.prefCode || !(state.prefCode in PREF_MAP)) {
       this.pendingUrlState = null;
       this.syncUrlState();
       this.updateShareLinks();
